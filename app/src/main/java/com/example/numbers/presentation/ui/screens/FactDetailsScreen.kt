@@ -15,13 +15,14 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.numbers.R
 import com.example.numbers.presentation.ui.components.CenterAlignedTopBar
 import com.example.numbers.presentation.viewModels.MainViewModel
 
 @Composable
 fun FactDetailsScreen(
-    viewModel: MainViewModel,
+    viewModel: MainViewModel = viewModel(),
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {

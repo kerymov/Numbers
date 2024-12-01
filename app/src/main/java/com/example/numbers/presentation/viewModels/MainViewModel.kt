@@ -7,8 +7,11 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.numbers.data.repository.FactsRepository
 import com.example.numbers.presentation.mappers.mapToFactUi
 import com.example.numbers.presentation.ui.models.FactUi
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -19,6 +22,7 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 import kotlin.collections.map
 
 data class MainUiState(
@@ -27,7 +31,8 @@ data class MainUiState(
     val searchHistory: List<FactUi> = listOf()
 )
 
-class MainViewModel(
+@HiltViewModel
+class MainViewModel @Inject constructor(
     private val repository: FactsRepository
 ) : ViewModel() {
 
@@ -39,6 +44,9 @@ class MainViewModel(
                 started = SharingStarted.WhileSubscribed(5000),
                 initialValue = MainUiState()
             )
+
+    private val _exitChannel = Channel<Unit>()
+    val exitChannel: ReceiveChannel<Unit> = _exitChannel
 
     init {
         getAllFacts()

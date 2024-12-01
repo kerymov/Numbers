@@ -11,8 +11,11 @@ import com.example.numbers.data.network.NetworkResult
 import com.example.numbers.data.network.models.FactResponse
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class FactsRepository(
+@Singleton
+class FactsRepository @Inject constructor(
     private val roomDataSource: RoomDataSource,
     private val retrofitDataSource: RetrofitDataSource
 ) {

@@ -4,8 +4,11 @@ import com.example.numbers.data.network.NetworkResult
 import com.example.numbers.data.network.NumbersApi
 import com.example.numbers.data.network.handleApi
 import com.example.numbers.data.network.models.FactResponse
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class RetrofitDataSource(
+@Singleton
+class RetrofitDataSource @Inject constructor(
     private val api: NumbersApi
 ) {
 
