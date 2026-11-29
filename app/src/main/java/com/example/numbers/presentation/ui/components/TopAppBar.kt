@@ -1,6 +1,10 @@
 package com.example.numbers.presentation.ui.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -10,39 +14,51 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.numbers.R
+import com.example.numbers.presentation.ui.theme.LocalHeaderGradient
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CenterAlignedTopBar(
     title: String,
+    modifier: Modifier = Modifier,
     onNavigationButtonClick: () -> Unit = { }
 ) {
-    val containerColor = MaterialTheme.colorScheme.primary
-    val contentColor = MaterialTheme.colorScheme.contentColorFor(containerColor)
+    val headerGradient = LocalHeaderGradient.current
 
-    CenterAlignedTopAppBar(
-        title = {
-            Title(text = title)
-        },
-        navigationIcon = {
-            TopBarIconButton {
-                onNavigationButtonClick()
-            }
-        },
-        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-            containerColor = containerColor,
-            navigationIconContentColor = contentColor,
-            titleContentColor = contentColor,
-            actionIconContentColor = contentColor
+    val containerColor = headerGradient.brush
+    val contentColor = headerGradient.contentColor
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(containerColor)
+    ) {
+        CenterAlignedTopAppBar(
+            title = {
+                Title(text = title)
+            },
+            navigationIcon = {
+                TopBarIconButton {
+                    onNavigationButtonClick()
+                }
+            },
+            colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                containerColor = Color.Transparent,
+                scrolledContainerColor = Color.Transparent,
+                navigationIconContentColor = contentColor,
+                titleContentColor = contentColor,
+                actionIconContentColor = contentColor
+            )
         )
-    )
+    }
 }
 
 @Composable

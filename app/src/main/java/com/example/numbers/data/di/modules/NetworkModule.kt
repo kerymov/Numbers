@@ -25,7 +25,7 @@ object NetworkModule {
     @Provides
     fun provideRetrofit(httpClient: OkHttpClient): Retrofit {
         return Retrofit.Builder()
-            .baseUrl("http://numbersapi.com")
+            .baseUrl("http://number-trivia.com")
             .client(httpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()

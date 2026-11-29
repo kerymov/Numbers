@@ -29,6 +29,7 @@ fun FactDetailsScreen(
     val uiState = viewModel.uiState.collectAsState()
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             CenterAlignedTopBar(
                 title = uiState.value.currentFact?.number.toString(),
@@ -68,7 +69,7 @@ private fun FactDescriptionCard(
                 Text(
                     text = stringResource(R.string.not_found),
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.outline,
+                    color = MaterialTheme.colorScheme.error,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 8.dp)
@@ -78,6 +79,7 @@ private fun FactDescriptionCard(
             Text(
                 text = text,
                 style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.fillMaxWidth()
             )
         }
