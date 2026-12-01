@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.numbers"
+    namespace = "com.kerymov.numbers"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.numbers"
+        applicationId = "com.kerymov.numbers"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
