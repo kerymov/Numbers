@@ -5,6 +5,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
+import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.numbers.NumbersApplication
 import com.example.numbers.data.repository.FactsRepository
@@ -21,13 +23,17 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var factsRepository: FactsRepository
 
+    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
         setContent {
+            val windowSizeClass = calculateWindowSizeClass(activity = this)
+
             NumbersTheme {
                 NavigationController(
+                    windowSizeClass = windowSizeClass,
                     startDestination = Route.MAIN
                 )
             }
