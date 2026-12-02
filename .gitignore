@@ -9,3 +9,6 @@
 .cxx
 local.properties
 gradle/gradle-daemon-jvm.properties
+*.aab
+*.apk
+/release
